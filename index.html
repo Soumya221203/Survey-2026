@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>MEGA COMPATIBILITY SURVEY 2026 &trade;</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   EDIT ME — everything you need to personalise is right here
+   ============================================================ */
+:root{
+  --desk:#0f7d7d;
+  --chrome:#c8c4bc;
+  --chrome-lite:#efece6;
+  --chrome-dark:#7d7972;
+  --title-a:#1c1a8c;
+  --title-b:#5b3fd6;
+  --ink:#141414;
+  --scam-pink:#ff2fb4;
+  --scam-lime:#b6ff1a;
+  --night-a:#1a0f2e;
+  --night-b:#3d1f52;
+  --night-c:#7a2f5a;
+  --gold:#ffc46b;
+  --cream:#fff3e2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:Tahoma,Verdana,Geneva,sans-serif;
+  font-size:13px;
+  color:var(--ink);
+  background:var(--desk);
+  background-image:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 4px);
+  overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+body.night{
+  background:radial-gradient(120% 90% at 50% 0%,var(--night-c) 0%,var(--night-b) 45%,var(--night-a) 100%);
+  transition:background 1.6s ease;
+}
+
+/* ---------- window chrome ---------- */
+.win{
+  width:min(560px,calc(100vw - 24px));
+  margin:0 auto;
+  background:var(--chrome);
+  border:2px outset var(--chrome-lite);
+  box-shadow:4px 4px 0 rgba(0,0,0,.45);
+}
+.titlebar{
+  display:flex;align-items:center;gap:6px;
+  background:linear-gradient(90deg,var(--title-a),var(--title-b));
+  color:#fff;padding:3px 4px 3px 6px;
+  font-weight:700;font-size:12px;letter-spacing:.2px;
+  user-select:none;
+}
+.titlebar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbtn{
+  width:18px;height:16px;background:var(--chrome);
+  border:1px outset var(--chrome-lite);
+  font:700 11px/12px Tahoma,sans-serif;color:#111;
+  display:grid;place-items:center;cursor:pointer;
+}
+.tbtn:active{border-style:inset}
+.menubar{
+  display:flex;gap:14px;padding:3px 8px;
+  border-bottom:1px solid var(--chrome-dark);
+  font-size:12px;color:#3a3a3a;
+}
+.menubar span{cursor:default}
+.menubar u{text-decoration:underline}
+.body-pad{padding:14px}
+
+/* ---------- scam banner ---------- */
+.marquee{
+  overflow:hidden;white-space:nowrap;
+  background:#000;color:var(--scam-lime);
+  font-family:'Pixelify Sans',monospace;font-size:13px;
+  padding:4px 0;border-bottom:2px solid var(--scam-pink);
+}
+.marquee b{display:inline-block;padding-left:100%;animation:slide 17s linear infinite}
+@keyframes slide{to{transform:translateX(-100%)}}
+.blink{animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+
+.stamp{
+  display:inline-block;font-family:'Pixelify Sans',monospace;
+  background:var(--scam-pink);color:#fff;padding:2px 7px;
+  font-size:11px;letter-spacing:.5px;transform:rotate(-2deg);
+}
+
+h1.survey-title{
+  font-family:'Pixelify Sans',monospace;
+  font-size:clamp(19px,5.2vw,26px);line-height:1.1;
+  margin:10px 0 4px;color:#161616;
+}
+.sub{font-size:11.5px;color:#4a4a4a;margin-bottom:12px}
+
+/* ---------- progress ---------- */
+.prog-wrap{margin:0 0 14px}
+.prog-lbl{display:flex;justify-content:space-between;font-size:11px;color:#3f3f3f;margin-bottom:3px}
+.prog{height:16px;background:#fff;border:2px inset var(--chrome-lite);padding:2px;display:flex;gap:2px;overflow:hidden}
+.prog i{width:9px;flex:0 0 9px;background:var(--title-a)}
+
+/* ---------- questions ---------- */
+.qnum{font-family:'Pixelify Sans',monospace;font-size:11px;color:#7a2f5a;letter-spacing:1px}
+.q{font-size:16px;font-weight:700;line-height:1.35;margin:4px 0 12px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{
+  text-align:left;font:400 13.5px/1.35 Tahoma,sans-serif;
+  background:var(--chrome-lite);border:2px outset #fff;
+  padding:9px 11px;cursor:pointer;color:#111;
+}
+.opt:hover{background:#fff}
+.opt:active{border-style:inset;transform:translate(1px,1px)}
+.opt:focus-visible,.big:focus-visible,.tbtn:focus-visible{outline:3px solid var(--scam-pink);outline-offset:2px}
+input[type=text]{
+  width:100%;padding:8px;font:400 14px Tahoma,sans-serif;
+  border:2px inset var(--chrome-lite);background:#fff;
+}
+input[type=range]{width:100%;accent-color:var(--title-b)}
+.rangeval{font-family:'Pixelify Sans',monospace;font-size:15px;text-align:center;margin-top:6px}
+.big{
+  margin-top:12px;width:100%;padding:10px;cursor:pointer;
+  font:700 14px Tahoma,sans-serif;
+  background:var(--chrome-lite);border:2px outset #fff;
+}
+.big:active{border-style:inset}
+
+/* ---------- clippy ---------- */
+.clip{
+  position:fixed;right:14px;bottom:14px;z-index:60;
+  display:flex;align-items:flex-end;gap:6px;
+  max-width:min(310px,calc(100vw - 28px));
+  pointer-events:none;
+}
+.bubble{
+  background:#ffffcc;border:1px solid #6b6b3a;
+  padding:8px 10px;font-size:12.5px;line-height:1.4;
+  box-shadow:2px 2px 0 rgba(0,0,0,.3);
+  opacity:0;transform:translateY(6px);transition:opacity .28s,transform .28s;
+}
+.bubble.on{opacity:1;transform:none}
+.pin{width:44px;flex:0 0 44px;animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+
+/* ---------- terminal ---------- */
+.term{
+  background:#000;color:#39ff5e;font-family:'Pixelify Sans',monospace;
+  font-size:12.5px;line-height:1.75;padding:12px;min-height:190px;
+  border:2px inset var(--chrome-lite);
+}
+
+/* ---------- the ask ---------- */
+#ask{display:none;position:relative;z-index:5;min-height:100dvh;
+  padding:40px 18px 120px;text-align:center;color:var(--cream)}
+.ask-eyebrow{
+  font-family:'Pixelify Sans',monospace;font-size:12px;letter-spacing:3px;
+  color:var(--gold);text-transform:uppercase;opacity:0;
+}
+.ask-q{
+  font-family:'Instrument Serif',Georgia,serif;font-weight:400;
+  font-size:clamp(38px,10vw,84px);line-height:1.02;
+  margin:14px auto 6px;max-width:12ch;opacity:0;
+}
+.ask-q em{font-style:italic;color:var(--gold)}
+.ask-sub{font-size:14.5px;color:#e8d5c4;max-width:34ch;margin:0 auto;opacity:0;line-height:1.6}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+.btnrow{margin-top:34px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;position:relative;min-height:70px}
+#yes{
+  font-family:'Instrument Serif',Georgia,serif;font-size:26px;
+  padding:14px 46px;border:none;border-radius:999px;cursor:pointer;
+  background:linear-gradient(160deg,#ffd89b,var(--gold));color:#3a1a10;
+  box-shadow:0 8px 30px rgba(255,196,107,.4);
+  transition:transform .18s;
+}
+#yes:hover{transform:scale(1.06)}
+#no{
+  font-family:Tahoma,sans-serif;font-size:15px;
+  padding:14px 30px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,243,226,.4);
+  background:transparent;color:#e8d5c4;
+  transition:transform .3s cubic-bezier(.3,1.4,.5,1),opacity .3s,filter .3s;
+}
+.nocount{font-family:'Pixelify Sans',monospace;font-size:11px;color:#c9a6c4;margin-top:26px;min-height:16px}
+
+/* ---------- error popups ---------- */
+.err{
+  position:fixed;z-index:80;width:min(300px,86vw);
+  background:var(--chrome);border:2px outset var(--chrome-lite);
+  box-shadow:4px 4px 0 rgba(0,0,0,.45);
+  animation:pop .16s ease-out;
+}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.err .titlebar{background:linear-gradient(90deg,#8c1c1c,#d64545)}
+.err-body{display:flex;gap:11px;padding:14px;align-items:flex-start}
+.err-ico{
+  flex:0 0 30px;height:30px;border-radius:50%;background:#d64545;color:#fff;
+  display:grid;place-items:center;font:700 20px Tahoma,sans-serif;
+}
+.err p{font-size:12.5px;line-height:1.45}
+.err-foot{padding:0 14px 13px;text-align:right}
+.err-foot button{padding:4px 20px;font:400 12px Tahoma,sans-serif;background:var(--chrome-lite);border:2px outset #fff;cursor:pointer}
+.err-foot button:active{border-style:inset}
+
+/* ---------- final card ---------- */
+#final{display:none;position:relative;z-index:5;min-height:100dvh;padding:52px 18px 90px;text-align:center;color:var(--cream)}
+.final-h{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(40px,11vw,86px);line-height:1;margin-bottom:10px}
+.final-h span{color:var(--gold);font-style:italic}
+.card{
+  max-width:400px;margin:30px auto 0;padding:26px 24px;
+  background:rgba(255,243,226,.07);border:1px solid rgba(255,196,107,.35);
+  border-radius:4px;backdrop-filter:blur(6px);text-align:left;
+}
+.card h3{font-family:'Pixelify Sans',monospace;font-size:11px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;margin-bottom:16px}
+.row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed rgba(255,243,226,.18);font-size:14px}
+.row:last-child{border:none}
+.row b{font-weight:400;color:#c9b8a8}
+.row span{text-align:right}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:70}
+
+.footer{
+  text-align:center;padding:22px 12px 44px;font-size:11px;color:rgba(255,255,255,.55);
+  font-family:'Pixelify Sans',monospace;line-height:1.9;
+}
+.counter{background:#000;color:#39ff5e;padding:2px 6px;letter-spacing:2px}
+.shell{padding:26px 12px 0}
+@media (max-width:420px){ .body-pad{padding:12px} .clip{max-width:calc(100vw - 24px)} }
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;transition-duration:.05s!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ STAGE 1: THE "SURVEY" ============ -->
+<div id="survey" class="shell">
+  <div class="win">
+    <div class="titlebar">
+      <div class="t">🖫 MEGA COMPATIBILITY SURVEY 2026.exe</div>
+      <button class="tbtn" title="Minimise" onclick="jiggle()">_</button>
+      <button class="tbtn" title="Maximise" onclick="jiggle()">□</button>
+      <button class="tbtn" title="Close" onclick="nopeClose()">✕</button>
+    </div>
+    <div class="menubar"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp?</span></div>
+    <div class="marquee"><b>★ CONGRATULATIONS ★ YOU ARE THE 1,000,000th VISITOR ★ NO YOU ARE NOT ★ PLEASE COMPLETE THIS SURVEY, IT IS EXTREMELY IMPORTANT AND DEFINITELY NOT A TRAP ★ SCIENTISTS ARE FURIOUS ★</b></div>
+
+    <div class="body-pad">
+      <span class="stamp">100% SCIENTIFIC*</span>
+      <h1 class="survey-title" id="hTitle">MEGA COMPATIBILITY SURVEY</h1>
+      <p class="sub" id="hSub">*not scientific. Estimated time: 40 seconds. Estimated regret: low.</p>
+
+      <div class="prog-wrap">
+        <div class="prog-lbl"><span id="pText">Loading integrity…</span><span id="pPct">0%</span></div>
+        <div class="prog" id="prog"></div>
+      </div>
+
+      <div id="stage"></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Best viewed in Netscape Navigator 4.0 · 800×600<br>
+    visitors: <span class="counter" id="hits">000000</span><br>
+    <span class="blink">▮</span> do not close this window
+  </div>
+</div>
+
+<!-- ============ STAGE 2: THE ASK ============ -->
+<div id="ask">
+  <div class="ask-eyebrow" id="e1">survey complete · one question remaining</div>
+  <h1 class="ask-q" id="e2"></h1>
+  <p class="ask-sub" id="e3"></p>
+  <div class="btnrow" id="btnrow">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+  <div class="nocount" id="nocount"></div>
+</div>
+
+<!-- ============ STAGE 3: YES ============ -->
+<div id="final">
+  <h1 class="final-h">Okay. <span>It's a date.</span></h1>
+  <p class="ask-sub" style="opacity:1">Screenshot this. It is legally binding in three states and one union territory.</p>
+  <div class="card">
+    <h3>Confirmed booking</h3>
+    <div class="row"><b>Guest</b><span id="fName">You</span></div>
+    <div class="row"><b>Escort</b><span id="fAsker">Me</span></div>
+    <div class="row"><b>Event</b><span id="fEvent">Prom Night</span></div>
+    <div class="row"><b>Date</b><span id="fDate">TBD</span></div>
+    <div class="row"><b>Time</b><span id="fTime">TBD</span></div>
+    <div class="row"><b>Venue</b><span id="fPlace">TBD</span></div>
+    <div class="row"><b>Dress code</b><span>Devastating</span></div>
+    <div class="row"><b>Refunds</b><span>Absolutely not</span></div>
+  </div>
+  <div class="footer" style="color:rgba(255,243,226,.5)">no. of times you tried to say no: <span class="counter" id="fNo">0</span></div>
+</div>
+
+<!-- clippy -->
+<div class="clip" id="clip" aria-live="polite">
+  <svg class="pin" viewBox="0 0 40 64" fill="none" aria-hidden="true">
+    <path d="M28 20v26a10 10 0 0 1-20 0V16a7 7 0 0 1 14 0v28a4 4 0 0 1-8 0V21"
+          stroke="#b9bcc4" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="14" cy="27" r="3.2" fill="#fff"/><circle cx="24" cy="27" r="3.2" fill="#fff"/>
+    <circle cx="14.9" cy="27.6" r="1.5" fill="#111"/><circle cx="24.9" cy="27.6" r="1.5" fill="#111"/>
+  </svg>
+  <div class="bubble" id="bubble"></div>
+</div>
+
+<canvas id="fx"></canvas>
+
+<script>
+/* ============================================================
+   1. EDIT THIS BLOCK. That's it. Everything else runs itself.
+   You can also override the name via URL:  promposal.html?name=Riya
+   ============================================================ */
+const CONFIG = {
+  name    : "Kaishy",           // her name — leave "" and it just says "you"
+  asker   : "Soumyaranjan",     // your name
+  event   : "Prom Night",
+  date    : "Tuesday, 18 August",
+  time    : "7:00 PM",
+  place   : "The one with the bad lighting",   // <- put the actual venue here
+  // the actual question. {name} gets swapped in.
+  question: "{name}, will you go to <em>prom</em> with me?",
+  subline : "I ran the numbers. Twice. The numbers were extremely rude about it but the answer came out the same."
+};
+
+const q = new URLSearchParams(location.search);
+if (q.get("name")) CONFIG.name = q.get("name");
+const NAME = CONFIG.name || "Hey";
+
+/* ============================================================
+   2. The survey
+   ============================================================ */
+const QUESTIONS = [
+  { q:"A pigeon makes direct, sustained eye contact with you. What is it planning?",
+    a:["Nothing. Pigeons are fine.","It knows what I did.","It wants my chips.","We have an understanding."],
+    c:["Wrong. Pigeons are never fine.","Logging this for the authorities.","Correct. It always wants the chips.","Terrifying. Continue."] },
+
+  { q:"You have four seconds to name a colour. Go.",
+    type:"text", ph:"type fast",
+    c:["Interesting. Very interesting. Not good, but interesting.","Hmm. That's the third time today someone said that.","The committee will deliberate."] },
+
+  { q:"Rank the following in order of trustworthiness. You may only pick one. Yes, that ruins the ranking.",
+    a:["Garlic bread","Horoscopes","A friend who opens with 'trust me'","Free wifi named 'Free_Wifi_2'"],
+    c:["Bread never lies.","Bold of you.","You have learned nothing.","Absolutely not. Flagging your account."] },
+
+  { q:"How many people are thinking about you at this exact moment?",
+    type:"range",
+    c:["Statistically low. Emotionally, higher than you'd guess.","That's… actually roughly correct.","Ambitious. I like it.","At least one. I can confirm that part."] },
+
+  { q:"The elevator is stuck between floors for 40 minutes. What is playing?",
+    a:["Silence. Dignified silence.","Something slow and embarrassing","Whatever was already playing","I would be talking the entire time"],
+    c:["A coward's answer.","Noted. Heavily noted.","Chaos. Respect.","We know. That's on your file."] },
+
+  { q:"Do you own footwear suitable for standing around for four hours pretending to enjoy loud music?",
+    a:["Yes, and they hurt","Yes, and they don't","No, but I'll suffer beautifully","Why. Why are you asking."],
+    c:["The correct kind of yes.","Suspicious. Show me.","This is the spirit of the thing.","No reason. Absolutely no reason."] },
+
+  { q:"Final question, and this one's real. Are you free on the evening of "+CONFIG.date+"?",
+    a:["Yes","Probably","Depends entirely on why you're asking","No (this option is decorative)"],
+    c:["Perfect. Don't move.","Good enough. Don't move.","Fair. Give me eight seconds.","That's not how this works, but okay."] }
+];
+
+const FAKE_PCT = [12, 31, 29, 58, 61, 44, 88, 103];
+const stage  = document.getElementById("stage");
+const bubble = document.getElementById("bubble");
+const prog   = document.getElementById("prog");
+let idx = 0, noCount = 0;
+
+// hit counter, slowly climbing, because of course
+let hits = 4127; const hitEl = document.getElementById("hits");
+setInterval(()=>{ hits += Math.floor(Math.random()*3); hitEl.textContent = String(hits).padStart(6,"0"); }, 900);
+
+function say(text, hold){
+  bubble.classList.remove("on");
+  setTimeout(()=>{ bubble.textContent = text; bubble.classList.add("on"); }, 160);
+  if (hold !== true) { clearTimeout(say._t); say._t = setTimeout(()=>bubble.classList.remove("on"), 5200); }
+}
+
+function setProgress(i){
+  const pct = FAKE_PCT[Math.min(i, FAKE_PCT.length-1)];
+  document.getElementById("pPct").textContent = pct + "%";
+  const labels = ["Calibrating vibes…","Consulting the pigeon…","Recalculating…","Hmm.","Almost there…","Wait, going backwards…","Nearly done…","Overflow. Continuing anyway."];
+  document.getElementById("pText").textContent = labels[Math.min(i, labels.length-1)];
+  prog.innerHTML = "";
+  const n = Math.round(pct/100 * 34);
+  for (let k=0;k<n;k++) prog.insertAdjacentHTML("beforeend","<i></i>");
+}
+
+function render(){
+  const item = QUESTIONS[idx];
+  setProgress(idx);
+  stage.innerHTML = "";
+
+  const num = document.createElement("div");
+  num.className = "qnum";
+  num.textContent = "QUESTION " + (idx+1) + " OF " + (idx === QUESTIONS.length-1 ? "7" : "∞");
+  const qs = document.createElement("div");
+  qs.className = "q"; qs.textContent = item.q;
+  stage.append(num, qs);
+
+  if (item.type === "text") {
+    const box = document.createElement("div");
+    box.className = "opts";
+    const input = document.createElement("input");
+    input.type = "text"; input.placeholder = item.ph || ""; input.maxLength = 40;
+    const go = document.createElement("button");
+    go.className = "big"; go.textContent = "Submit answer";
+    const send = () => { if (!input.value.trim()) { say("You can't just say nothing. That's a colour choice too, I suppose."); return; } advance(item, 0); };
+    go.onclick = send;
+    input.onkeydown = e => { if (e.key === "Enter") send(); };
+    box.append(input, go); stage.append(box);
+    setTimeout(()=>input.focus(), 80);
+
+  } else if (item.type === "range") {
+    const box = document.createElement("div");
+    const r = document.createElement("input");
+    r.type = "range"; r.min = 0; r.max = 40; r.value = 3;
+    const out = document.createElement("div");
+    out.className = "rangeval"; out.textContent = "3 people";
+    r.oninput = () => { out.textContent = r.value === "40" ? "40+ people (unwell)" : r.value + (r.value === "1" ? " person" : " people"); };
+    const go = document.createElement("button");
+    go.className = "big"; go.textContent = "Lock in answer";
+    go.onclick = () => advance(item, Math.min(3, Math.floor(r.value/12)));
+    box.append(r, out, go); stage.append(box);
+
+  } else {
+    const box = document.createElement("div");
+    box.className = "opts";
+    item.a.forEach((label, i) => {
+      const b = document.createElement("button");
+      b.className = "opt"; b.textContent = String.fromCharCode(97+i) + ")  " + label;
+      b.onclick = () => advance(item, i);
+      box.appendChild(b);
+    });
+    stage.appendChild(box);
+  }
+}
+
+function advance(item, ci){
+  const lines = item.c || [];
+  say(lines[Math.min(ci, lines.length-1)] || "Noted.");
+  idx++;
+  if (idx < QUESTIONS.length) setTimeout(render, 480);
+  else setTimeout(crunch, 700);
+}
+
+/* ---------- the fake "calculating" terminal ---------- */
+function crunch(){
+  document.getElementById("hTitle").textContent = "PROCESSING RESULTS";
+  document.getElementById("hSub").textContent = "Do not turn off your computer. Or do. I can't stop you.";
+  setProgress(7);
+  stage.innerHTML = '<div class="term" id="term"></div>';
+  const term = document.getElementById("term");
+  const lines = [
+    "> loading vibes.dll ................ ok",
+    "> cross-referencing pigeon data ... ok",
+    "> checking calendar for "+CONFIG.date+" ... FREE",
+    "> compatibility ................... 94%",
+    "> recalculating ................... 99%",
+    "> recalculating ................... 100%",
+    "> WARNING: unhandled feelings",
+    "> WARNING: unhandled feelings",
+    "> deploying question .............."
+  ];
+  say("Oh no. Oh no it's actually doing it.", true);
+  let i = 0;
+  (function tick(){
+    if (i >= lines.length) { setTimeout(reveal, 900); return; }
+    term.insertAdjacentHTML("beforeend", lines[i].replace("WARNING","<span style='color:#ff5c5c'>WARNING</span>") + "<br>");
+    term.scrollTop = term.scrollHeight;
+    i++;
+    setTimeout(tick, i > 5 ? 620 : 340);
+  })();
+}
+
+/* ============================================================
+   3. The reveal
+   ============================================================ */
+function reveal(){
+  const win = document.querySelector("#survey .win");
+  win.style.transition = "transform .8s cubic-bezier(.5,-0.4,.7,.4), opacity .8s";
+  win.style.transform = "translateY(120vh) rotate(9deg)";
+  win.style.opacity = "0";
+  document.querySelector("#survey .footer").style.transition = "opacity .5s";
+  document.querySelector("#survey .footer").style.opacity = "0";
+  document.body.classList.add("night");
+  bubble.classList.remove("on");
+
+  setTimeout(()=>{
+    document.getElementById("survey").style.display = "none";
+    const ask = document.getElementById("ask");
+    ask.style.display = "block";
+    document.getElementById("e2").innerHTML = CONFIG.question.replace("{name}", NAME);
+    document.getElementById("e3").textContent = CONFIG.subline;
+    [["e1",0],["e2",320],["e3",760]].forEach(([id,d]) =>
+      setTimeout(()=>document.getElementById(id).classList.add("rise"), d));
+    setTimeout(()=>say("I'd click yes. Just my opinion. As a paperclip."), 2200);
+  }, 850);
+}
+
+/* ============================================================
+   4. The "No" button. It does not work. Ever.
+   ============================================================ */
+const no = document.getElementById("no");
+const yes = document.getElementById("yes");
+const noCountEl = document.getElementById("nocount");
+
+const LABELS = ["No","No?","no","Nope","N-no","Are you sure","Absolutely no","nO","No (broken)","Maybe","Maybe?","Probably yes","Yes","Yes!!"];
+const CLIPPY_NO = [
+  "It appears you clicked the wrong one.",
+  "That button is decorative. Try the gold one.",
+  "I've told IT. They said it's working as intended.",
+  "Every click makes it worse. For you, not for me.",
+  "You're eight clicks in. This is a personality trait now.",
+  "Statistically, people who click this many times say yes.",
+  "I'm required to inform you the button is winning."
+];
+
+const ERRORS = [
+  ["NO.EXE", "This program has performed an illegal operation and will be shut down.", "Ignore"],
+  ["Windows", "Cannot find 'no'. Check the spelling and try again.", "OK"],
+  ["System", "Fatal exception 0E at 0028:C001CAFE in module HEART.DLL", "Fine"],
+  ["Permissions", "You are not authorised to decline this invitation.", "Ugh"],
+  ["Autocorrect", "Did you mean: <b>yes</b>?", "…yes"],
+  ["Disk", "Not enough space to store this rejection. Free up 4 GB and retry.", "OK"],
+  ["Wizard", "Setup could not complete because you are being difficult.", "Retry"]
+];
+
+let dodging = false;
+
+function noClicked(e){
+  noCount++;
+  document.getElementById("fNo").textContent = noCount;
+  noCountEl.textContent = noCount === 1 ? "" : "declined " + noCount + " times · button integrity failing";
+  beep();
+
+  const gag = (noCount - 1) % 11;
+  switch (gag) {
+    case 0:  teleport(); break;
+    case 1:  errorBox(); break;
+    case 2:  no.style.transform = "scale(.72) rotate(-8deg)"; teleport(); break;
+    case 3:  shake(); errorBox(); break;
+    case 4:  dodging = true; say("It runs from you now. I don't make the rules."); teleport(); break;
+    case 5:  no.style.filter = "blur(1.6px)"; teleport(); break;
+    case 6:  errorBox(); errorBox(); break;
+    case 7:  no.style.transform = "scale(.5) rotate(180deg)"; teleport(); break;
+    case 8:  rain(); teleport(); break;
+    case 9:  yes.style.transform = "scale(1.35)"; no.style.transform = "scale(.35)"; teleport(); break;
+    default:
+      no.style.transform = ""; no.style.filter = ""; yes.style.transform = "";
+      dodging = false; teleport(); errorBox();
+  }
+  no.textContent = LABELS[Math.min(noCount, LABELS.length-1)];
+  if (noCount % 2 === 1) say(CLIPPY_NO[Math.min(Math.floor(noCount/2), CLIPPY_NO.length-1)]);
+  if (noCount >= 14) { no.textContent = "Yes"; no.onclick = accept; say("It gave up. It's a yes button now. Go on."); }
+}
+no.addEventListener("click", noClicked);
+no.addEventListener("mouseenter", () => { if (dodging) teleport(); });
+
+function teleport(){
+  const pad = 20, w = no.offsetWidth, h = no.offsetHeight;
+  const x = pad + Math.random() * (innerWidth  - w - pad*2);
+  const y = pad + Math.random() * (innerHeight - h - pad*2);
+  no.style.position = "fixed";
+  no.style.left = x + "px";
+  no.style.top  = y + "px";
+  no.style.margin = "0";
+}
+
+function shake(){
+  document.body.animate(
+    [{transform:"translate(0)"},{transform:"translate(9px,-6px)"},{transform:"translate(-8px,5px)"},{transform:"translate(0)"}],
+    {duration:320, iterations:2}
+  );
+}
+
+function errorBox(){
+  const [title, msg, btn] = ERRORS[Math.floor(Math.random()*ERRORS.length)];
+  const d = document.createElement("div");
+  d.className = "err";
+  d.style.left = Math.max(8, Math.random()*(innerWidth  - 320)) + "px";
+  d.style.top  = Math.max(8, Math.random()*(innerHeight - 210)) + "px";
+  d.innerHTML =
+    '<div class="titlebar"><div class="t">'+title+'</div><button class="tbtn">✕</button></div>' +
+    '<div class="err-body"><div class="err-ico">!</div><p>'+msg+'</p></div>' +
+    '<div class="err-foot"><button>'+btn+'</button></div>';
+  document.body.appendChild(d);
+  d.querySelectorAll("button").forEach(b => b.onclick = () => { d.remove(); beep(260); });
+  setTimeout(()=>d.remove(), 9000);
+}
+
+/* falling nonsense */
+function rain(){
+  const chars = ["✿","☕","★","☂","♪","✷","❀"];
+  for (let i=0;i<26;i++){
+    const s = document.createElement("div");
+    s.textContent = chars[Math.floor(Math.random()*chars.length)];
+    s.style.cssText = "position:fixed;z-index:75;pointer-events:none;font-size:"+(14+Math.random()*20)+
+      "px;left:"+Math.random()*100+"vw;top:-40px;color:hsl("+Math.random()*360+",90%,72%)";
+    document.body.appendChild(s);
+    s.animate([{transform:"translateY(0) rotate(0)"},{transform:"translateY(110vh) rotate("+(Math.random()*720-360)+"deg)"}],
+      {duration:2200+Math.random()*1800, easing:"cubic-bezier(.4,0,.7,1)"}).onfinish = () => s.remove();
+  }
+}
+
+/* tiny beep, no files needed */
+let actx;
+function beep(freq){
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = "square"; o.frequency.value = freq || 180 + Math.random()*90;
+    g.gain.setValueAtTime(.05, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + .16);
+    o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + .17);
+  }catch(e){}
+}
+
+/* ============================================================
+   5. Yes
+   ============================================================ */
+function accept(){
+  document.querySelectorAll(".err").forEach(e=>e.remove());
+  document.getElementById("ask").style.display = "none";
+  const f = document.getElementById("final");
+  f.style.display = "block";
+  f.querySelector(".final-h").classList.add("rise");
+  f.querySelector(".card").classList.add("rise");
+  document.getElementById("fName").textContent  = CONFIG.name || "You";
+  document.getElementById("fAsker").textContent = CONFIG.asker;
+  document.getElementById("fEvent").textContent = CONFIG.event;
+  document.getElementById("fDate").textContent  = CONFIG.date;
+  document.getElementById("fTime").textContent  = CONFIG.time;
+  document.getElementById("fPlace").textContent = CONFIG.place;
+  confetti();
+  say("Told you. Nobody beats the paperclip.");
+  [523,659,784,1047].forEach((n,i)=>setTimeout(()=>beep(n), i*130));
+}
+yes.addEventListener("click", accept);
+
+/* confetti */
+const cv = document.getElementById("fx"), ctx = cv.getContext("2d");
+function fit(){ cv.width = innerWidth; cv.height = innerHeight; }
+addEventListener("resize", fit); fit();
+function confetti(){
+  const COLORS = ["#ffc46b","#ff8fb1","#b6ff1a","#ffffff","#7ad7ff","#ff2fb4"];
+  const bits = Array.from({length:170}, () => ({
+    x: innerWidth/2 + (Math.random()-.5)*260, y: innerHeight*.42,
+    vx:(Math.random()-.5)*15, vy: Math.random()*-17 - 5,
+    w: 5+Math.random()*8, h: 4+Math.random()*10,
+    r: Math.random()*6, vr:(Math.random()-.5)*.35,
+    c: COLORS[Math.floor(Math.random()*COLORS.length)]
+  }));
+  let t = 0;
+  (function frame(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    bits.forEach(b => {
+      b.vy += .38; b.x += b.vx; b.y += b.vy; b.r += b.vr; b.vx *= .992;
+      ctx.save(); ctx.translate(b.x,b.y); ctx.rotate(b.r);
+      ctx.fillStyle = b.c; ctx.fillRect(-b.w/2,-b.h/2,b.w,b.h); ctx.restore();
+    });
+    if (++t < 300) requestAnimationFrame(frame); else ctx.clearRect(0,0,cv.width,cv.height);
+  })();
+}
+
+/* window chrome gags */
+function jiggle(){ shake(); beep(140); say("Those buttons don't work. This is a website pretending to be a computer."); }
+function nopeClose(){ beep(140); errorBox(); say("You cannot close this. I'm so sorry. It's out of my hands."); }
+
+/* boot */
+setProgress(0);
+setTimeout(()=>{ say("Hi! It looks like you're being asked something. Would you like help?"); }, 900);
+setTimeout(render, 1500);
+</script>
+</body>
+</html>
